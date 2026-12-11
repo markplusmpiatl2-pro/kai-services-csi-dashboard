@@ -174,7 +174,9 @@ function setSel(k, arr) {
 }
 function renderFilters() {
   const NAMES = {segment:'segment', product:'product', branch:'branch', dimension:'dimension'};
-  $('#filters').innerHTML = Object.keys(NAMES).map(k => {
+  // filter dimension hanya tampil di halaman yang memakai dimensi Fisik/Non-Fisik
+  const pg = location.hash.slice(1) || 'csi';
+  $('#filters').innerHTML = Object.keys(NAMES).filter(k => k !== 'dimension' || ['csi', 'cdi', 'ipa'].includes(pg)).map(k => {
     const all = optsOf(k), cur = SEL[k], lab = v => k === 'product' ? PL(v) : v;
     const txt = !cur ? NAMES[k] : cur.length === 1 ? lab(cur[0]) : `${NAMES[k]} (${cur.length})`;
     const q = (Q[k] || '').toLowerCase();
